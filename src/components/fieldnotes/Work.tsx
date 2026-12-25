@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { COMPANIES, computeScene, STEP } from './stories';
 import { useInView, useMediaQuery, useReducedMotion } from './hooks';
+import { EMAIL } from './links';
 
 const TAG_COLOR: Record<string, string> = { 'the result': '#1F7A4D', 'the problem': '#C2410C' };
 
@@ -149,7 +150,7 @@ export default function Work() {
           <br />
           and who with.
         </h2>
-        <p className="m-0 max-w-[360px] font-hand text-2xl text-muted">four teams, four short stories. the short version sits right under each name, and the scene plays it out ↓</p>
+        <p className="m-0 max-w-[360px] font-hand text-2xl text-muted">every team had something that worked on paper, but broke in real life. here&apos;s what i fixed. nutshell first, then the scene plays it out ↓</p>
       </div>
 
       <div role="tablist" aria-label="Companies" onKeyDown={onTabKey} className="flex flex-wrap gap-x-[30px] gap-y-1.5 pt-2">
@@ -178,7 +179,14 @@ export default function Work() {
 
       <div role="tabpanel" id="work-panel" aria-labelledby={`tab-${c.name}`} className="flex flex-col gap-[18px]">
         <p className="m-0 max-w-[860px] text-lg leading-[1.6]">
-          <span className="mr-1.5 bg-sun px-1.5 font-hand text-[22px] font-bold">the short version</span>
+          <span className="mr-2 bg-sun pr-2 pl-1.5 font-hand text-[22px] font-bold whitespace-nowrap">
+            <svg aria-hidden="true" width="18" height="20" viewBox="0 0 18 20" className="mr-[5px] inline align-[-3px]">
+              <path d="M3 8 C 3 15, 6 19, 9 19 C 12 19, 15 15, 15 8 Z" fill="#C98B5B" stroke="#1B1B1B" strokeWidth="1.5" />
+              <path d="M1.5 8 C 1.5 4, 5 2.5, 9 2.5 C 13 2.5, 16.5 4, 16.5 8 Z" fill="#8B6B4A" stroke="#1B1B1B" strokeWidth="1.5" />
+              <path d="M9 2.5 L10 0.5" stroke="#1B1B1B" strokeWidth="1.5" strokeLinecap="round" />
+            </svg>
+            in a nutshell
+          </span>
           {c.summary}
         </p>
         <Scene scene={scene} />
@@ -228,6 +236,12 @@ export default function Work() {
             {c.badge && <span className="mt-1 self-start bg-sun px-1.5 font-hand text-[21px] font-bold">★ {c.badge}</span>}
           </div>
         </div>
+      </div>
+      <div className="mt-[18px] flex flex-wrap items-center justify-center gap-x-5 gap-y-2.5 rounded-2xl border-2 border-dashed border-[#CFC8B8] px-[22px] py-[18px]">
+        <span className="font-hand text-[26px]">does your team have a mess like this?</span>
+        <a href={`mailto:${EMAIL}?subject=A%20mess%20worth%20fixing`} className="rounded-full bg-ink px-5 py-3 font-semibold text-paper">
+          Tell me about it →
+        </a>
       </div>
     </section>
   );

@@ -92,7 +92,7 @@ export const COMPANIES: Company[] = [
     summary: 'A finance firm’s CRM and investment platform kept disagreeing, so a team re-typed customer details by hand. I found the gap and made them sync both ways. Now nobody types anything twice.',
     role: 'Software Engineer', dates: 'Jun 2025 to now',
     place: 'Trippl is an IT services company in Auckland. This story is from one of our clients, a finance firm.',
-    stack: 'Azure · Node · NestJS · two-way CRM ↔ investment platform sync', badge: 'recognised for ownership',
+    stack: 'Azure · Node · NestJS · two-way CRM ↔ investment platform sync', badge: 'Trippl Champ · “Own it”',
     aria: 'A New Zealand finance firm. A new investor is added to the CRM, but the investment team has to re-type everything into the investment platform, and later changes there never reach the CRM. Abhishek and the Trippl team connect the two so every change flows both ways and both records match.',
     rooms: [{ sign: 'onboarding team', w: noWin() }, { sign: 'investment team', w: noWin() }, { sign: 'trippl · my desk', w: sunWin(770) }],
     props: [

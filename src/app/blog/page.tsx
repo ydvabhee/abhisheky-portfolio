@@ -1,21 +1,17 @@
 import Link from 'next/link';
-import Navbar from '@/components/layout/Navbar';
+import Nav from '@/components/fieldnotes/Nav';
 
 export default function BlogIndex() {
   return (
     <div className="min-h-screen">
-      <Navbar />
-      <div className="mx-auto max-w-4xl px-6 pt-40 md:px-12">
-        <h1 className="mb-12 text-6xl font-semibold tracking-[-0.05em]">
-          Writing<span className="text-accent">.</span>
-        </h1>
-        <div className="border-t border-fg/10 py-12">
-          <p className="text-xl text-fg/60">Articles coming soon.</p>
-        </div>
-        <Link href="/" className="mt-8 inline-block border-b border-fg pb-1 font-mono text-xs uppercase tracking-[0.2em] transition hover:border-accent hover:text-accent">
-          Back to Home
+      <Nav />
+      <main className="mx-auto max-w-[1200px] px-8 pt-16 pb-24">
+        <h1 className="section-title">writing</h1>
+        <p className="mt-6 text-xl text-muted">Articles coming soon.</p>
+        <Link href="/" className="mt-8 inline-block font-hand text-2xl font-bold underline hover:text-sky">
+          ← back home
         </Link>
-      </div>
+      </main>
     </div>
   );
 }

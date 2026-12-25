@@ -1,88 +1,48 @@
 @import "tailwindcss";
 
-@theme inline {
-  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
-  --font-serif: var(--font-instrument), ui-serif, Georgia, serif;
-  --color-ink: var(--bg);
-  --color-fg: var(--fg);
-  --color-muted: var(--muted);
-  --color-accent: var(--accent);
-  --color-accent-fg: var(--accent-fg);
+/* Field Notes 2.0: warm paper, ink lines, hand-written headings. */
+@theme {
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-hand: var(--font-gaegu), cursive;
+
+  --color-paper: #FFFDF8;
+  --color-sand: #F3F0E8;
+  --color-ink: #1B1B1B;
+  --color-body: #3F3C36;
+  --color-muted: #55524C;
+  --color-line: #8A857A;
+  --color-clay: #C2410C;
+  --color-sky: #2D5BD7;
+  --color-leaf: #1F7A4D;
+  --color-sun: #FFE45C;
 }
 
-:root,
-[data-theme='sage'] {
-  --bg: #E4EAE5;
-  --fg: #17201B;
-  --muted: #5A6860;
-  --accent: #2F6B52;
-  --accent-fg: #F3F7F4;
-  --glass-bg: rgb(250 253 251 / .60);
-  --glass-border: rgb(23 32 27 / .10);
-  color-scheme: light;
-}
-
-[data-theme='olive'] {
-  --bg: #2F3322;
-  --fg: #F1EEDF;
-  --muted: #B5B39A;
-  --accent: #D9B46A;
-  --accent-fg: #23261A;
-  --glass-bg: rgb(38 42 28 / .62);
-  --glass-border: rgb(241 238 223 / .10);
-  color-scheme: dark;
-}
-
-[data-theme='apricot'] {
-  --bg: #F6E3D1;
-  --fg: #2A1D14;
-  --muted: #7A6352;
-  --accent: #C4521F;
-  --accent-fg: #FFF7EF;
-  --glass-bg: rgb(255 248 240 / .62);
-  --glass-border: rgb(42 29 20 / .10);
-  color-scheme: light;
-}
-
-[data-theme='cream'] {
-  --bg: #F4EFE4;
-  --fg: #24211B;
-  --muted: #6E685B;
-  --accent: #24211B;
-  --accent-fg: #F4EFE4;
-  --glass-bg: rgb(255 253 247 / .62);
-  --glass-border: rgb(36 33 27 / .10);
-  color-scheme: light;
-}
-
-@utility glass {
-  background: var(--glass-bg);
-  backdrop-filter: blur(18px) saturate(140%);
-  border: 1px solid var(--glass-border);
+@utility section-title {
+  margin: 0;
+  font-family: var(--font-hand);
+  font-weight: 700;
+  font-size: clamp(44px, 5.5vw, 68px);
+  line-height: 0.95;
 }
 
 html {
   scroll-behavior: smooth;
+  color-scheme: light;
 }
 
 body {
-  background: var(--bg);
-  color: var(--fg);
-  transition: background-color .4s, color .4s;
+  background: var(--color-paper);
+  color: var(--color-ink);
 }
 
 ::selection {
-  background: var(--accent);
-  color: var(--accent-fg);
+  background: var(--color-sun);
+  color: var(--color-ink);
 }
 
-@keyframes fade-in {
-  from { opacity: 0; }
-}
-
-.fade-in {
-  animation: fade-in 2s ease 0.2s both;
+:focus-visible {
+  outline: 2px solid var(--color-sky);
+  outline-offset: 3px;
 }
 
 @media (prefers-reduced-motion: reduce) {
